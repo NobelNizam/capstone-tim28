@@ -16,10 +16,10 @@ dapat direproduksi.
 src/common/        milik starter — jangan diubah: evaluate (penilai), split (split beku), manifest (data_hash), baseline
 src/protokol/      milik tim, DIBEKUKAN setelah Sprint 0 dengan persetujuan pembimbing: data.py (pemuat kasus tim), PROTOKOL.md
 data/              dataset kasus tim (tidak di-commit; lihat data/MANIFEST.json)
-models/<nim>/      milik satu anggota — kode model, run.py
-results/<nim>/     berkas hasil anggota: pred_val.npy, pred_test.npy, metrics.json
-reports/individu/<nim>.md   laporan perorangan (≤ 1200 kata)
-reports/tim.md     laporan tim (6 bagian)
+sprint/sprint1/model/<nim>/      milik satu anggota — kode model, run.py
+sprint/sprint1/hasil/<nim>/     berkas hasil anggota: pred_val.npy, pred_test.npy, metrics.json
+sprint/sprint1/laporan/individu/<nim>.md   laporan perorangan (≤ 1200 kata)
+sprint/sprint1/laporan/tim.md     laporan tim (6 bagian)
 AI_LOG.md          catatan pemakaian AI tim
 run_all.py         satu perintah: jalankan semua model dan rakit tabel komparasi
 ```
@@ -44,21 +44,21 @@ lewat *pull request* ke `main`:
    python -m src.common.baseline --seed 2026
    ```
 
-   Hasilnya di `results/baseline/metrics.json`: batas bawah yang harus dilampaui setiap model.
+   Hasilnya di `sprint/sprint1/hasil/baseline/metrics.json`: batas bawah yang harus dilampaui setiap model.
 
 Setelah *pull request* protokol digabung, `src/protokol/` tidak diubah lagi sampai akhir;
 perubahan hanya lewat *pull request* yang disetujui pembimbing.
 
 ## Sprint 1 dan seterusnya: model tiap anggota
 
-1. Salin `models/TEMPLATE/` menjadi `models/<nim>/`, isi `run.py` sesuai `models/README.md`.
+1. Salin `sprint/sprint1/model/TEMPLATE/` menjadi `sprint/sprint1/model/<nim>/`, isi `run.py` sesuai `sprint/sprint1/model/README.md`.
 2. Jalankan tiga seed pada konfigurasi akhir:
 
    ```bash
-   python models/<nim>/run.py --seed 1 && python models/<nim>/run.py --seed 2 && python models/<nim>/run.py --seed 3
+   python sprint/sprint1/model/<nim>/run.py --seed 1 && python sprint/sprint1/model/<nim>/run.py --seed 2 && python sprint/sprint1/model/<nim>/run.py --seed 3
    ```
 
-   Setiap run menulis `results/<nim>/metrics.json` lewat `src.common.evaluate`; Local Runner
+   Setiap run menulis `sprint/sprint1/hasil/<nim>/metrics.json` lewat `src.common.evaluate`; Local Runner
    memeriksanya (skema `metrik/seed/data_hash`, isi sama dengan HEAD) saat *Periksa artefak*
    ditekan di aplikasi DSWorkbench.
 3. Perintah reproduksi tim (dinilai pada sprint terakhir): `python run_all.py`.

@@ -1,7 +1,7 @@
 """Model RNN (LSTM) untuk meramal daya meja 15 menit ke depan.
 
-    python models/123450033/run.py --seed 1 --simulasi   # uji kerangka dengan data pura-pura
-    python models/123450033/run.py --seed 1              # latih dengan data meja asli (butuh data.py)
+    python sprint/sprint1/model/123450033/run.py --seed 1 --simulasi   # uji kerangka dengan data pura-pura
+    python sprint/sprint1/model/123450033/run.py --seed 1              # latih dengan data meja asli (butuh data.py)
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-AKAR = Path(__file__).resolve().parents[2]
+AKAR = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(AKAR))
 from src.protokol import data  # noqa: E402  (protokol tim yang dibekukan)
 
@@ -160,7 +160,7 @@ def main() -> None:
         print(f"[SIMULASI] MAE RNN {mae_rnn:.4f} | MAE persistensi {mae_persistensi:.4f} | {durasi:.1f} detik")
         return
 
-    out = AKAR / "results" / NIM
+    out = AKAR / "sprint" / "sprint1" / "hasil" / NIM
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "pred_val.npy", np.asarray(pred_val))
     perintah = [sys.executable, "-m", "src.common.evaluate", "--nim", NIM, "--model", JALUR, "--seed", str(a.seed),

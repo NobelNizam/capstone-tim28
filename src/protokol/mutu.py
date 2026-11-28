@@ -1,4 +1,4 @@
-"""Pemeriksaan mutu data tim 28 → reports/mutu-data.md + reports/mutu.json
+"""Pemeriksaan mutu data tim 28 → sprint/sprint1/laporan/mutu-data.md + sprint/sprint1/laporan/mutu.json
 
     python -m src.protokol.mutu
 
@@ -76,8 +76,8 @@ def main() -> None:
         ubah = np.abs(y).max(1) > data.AMBANG_PERISTIWA
         h[f"n_{nama}"] = int(m.sum()); h[f"berubah_{nama}"] = int(ubah.sum())
         h[f"persist_{nama}"] = round(float(np.abs(y).mean()), 3)
-    (manifest.AKAR / "reports").mkdir(exist_ok=True)
-    (manifest.AKAR / "reports" / "mutu.json").write_text(json.dumps(h, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    (manifest.AKAR / "sprint" / "sprint1" / "laporan").mkdir(exist_ok=True)
+    (manifest.AKAR / "sprint" / "sprint1" / "laporan" / "mutu.json").write_text(json.dumps(h, indent=2, ensure_ascii=False) + "\n", "utf-8")
 
     p = h["persistensi"]
     akt_tim = h["sesi"][data.SESI_TIM]["aktuator"]
@@ -116,7 +116,7 @@ def main() -> None:
              f"| tegangan rel (mV) | {_f(p['tegangan_mV']['h15'], 1)} | {_f(p['tegangan_mV']['h60'], 1)} |",
              f"| suhu (°C) | {_f(p['suhu_C']['h15'])} | {_f(p['suhu_C']['h60'])} |",
              "", "## Temuan", "", *(f"- {t}" for t in temuan), ""]
-    (manifest.AKAR / "reports" / "mutu-data.md").write_text("\n".join(baris), encoding="utf-8")
+    (manifest.AKAR / "sprint" / "sprint1" / "laporan" / "mutu-data.md").write_text("\n".join(baris), encoding="utf-8")
     print(json.dumps({k: v for k, v in h.items() if k != "sesi"}, ensure_ascii=False)[:700])
 
 

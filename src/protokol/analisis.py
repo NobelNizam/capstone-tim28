@@ -1,4 +1,4 @@
-"""Analisis validasi → reports/kesalahan.md + reports/kesalahan.json
+"""Analisis validasi → sprint/sprint1/laporan/kesalahan.md + sprint/sprint1/laporan/kesalahan.json
 
     python -m src.protokol.analisis
 
@@ -36,7 +36,7 @@ def main() -> None:
     jam = c["jam"][b["val"]]
     pagi = (jam >= 6) & (jam < 9)
     pred = {"persistensi": np.zeros_like(y)}
-    for d in sorted((akar / "results").iterdir()):
+    for d in sorted((akar / "sprint" / "sprint1" / "hasil").iterdir()):
         if (d / "pred_val.npy").exists():
             pred[d.name] = np.load(d / "pred_val.npy").reshape(len(y), -1).astype(np.float64)
     hasil = {}
@@ -59,10 +59,10 @@ def main() -> None:
               "| MAE di luar 06–09 | " + " | ".join(_f(hasil[k]["mae_malam"]) for k in kol) + " |", "",
               "Skill = 1 − MAE model / MAE persistensi pada titik yang sama: positif = lebih baik daripada \"suhu nanti = "
               "suhu sekarang\".", ""]
-    (akar / "reports").mkdir(exist_ok=True)
-    (akar / "reports" / "kesalahan.md").write_text("\n".join(baris), encoding="utf-8")
-    (akar / "reports" / "kesalahan.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False) + "\n", "utf-8")
-    print(f"{len(kol)} kolom → reports/kesalahan.md")
+    (akar / "sprint" / "sprint1" / "laporan").mkdir(exist_ok=True)
+    (akar / "sprint" / "sprint1" / "laporan" / "kesalahan.md").write_text("\n".join(baris), encoding="utf-8")
+    (akar / "sprint" / "sprint1" / "laporan" / "kesalahan.json").write_text(json.dumps(hasil, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    print(f"{len(kol)} kolom → sprint/sprint1/laporan/kesalahan.md")
 
 
 if __name__ == "__main__":

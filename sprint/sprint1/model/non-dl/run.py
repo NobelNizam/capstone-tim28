@@ -1,6 +1,6 @@
 """Pembanding non-deep learning tim 28 (rencana tim): persistensi dan rata-rata musiman per jam.
 
-    python models/non-dl/run.py --seed 1 [--final]
+    python sprint/sprint1/model/non-dl/run.py --seed 1 [--final]
 
 Tiga calon tanpa pelatihan iteratif, dipilih dengan MAE validasi (semuanya tercatat di tambahan.json):
 - ``persistensi``: suhu(t+h) = suhu(t).
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-AKAR = Path(__file__).resolve().parents[2]
+AKAR = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(AKAR))
 from src.protokol import data  # noqa: E402
 from src.tim import latih  # noqa: E402

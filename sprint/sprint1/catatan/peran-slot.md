@@ -7,7 +7,7 @@ Rencana tim 28 menggunakan program harian dengan aturan (lampu 07–18, kipas di
 |---|---|---|
 | Penanggung jawab jadwal | Memilih jam sesi yang melewati pergantian aturan (mis. 05.00–09.00 atau 16.00–20.00) | Log memuat perubahan lampu/kipas, bukan hanya pompa |
 | Pengamat | Mengecek kartu *Eksperimen berjalan* di awal dan akhir (`n / 16` tahap) | Tahap 16/16 selesai |
-| Penjaga data | Mengunduh arsip sesi dan program harian ke `data/`, mengisi `data/MANIFEST.json`, menjalankan `python -m src.protokol.mutu` | `reports/mutu-data.md` dihasilkan & di-commit |
+| Penjaga data | Mengunduh arsip sesi dan program harian ke `data/`, mengisi `data/MANIFEST.json`, menjalankan `python -m src.protokol.mutu` | `sprint/sprint1/laporan/mutu-data.md` dihasilkan & di-commit |
 
 ## Catatan kesesuaian jam sesi & aturan
 

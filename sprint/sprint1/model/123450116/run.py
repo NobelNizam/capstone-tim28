@@ -1,6 +1,6 @@
 """Jalur CNN 1-D (123450116): perubahan suhu +15/+30/+45/+60 menit dari jendela [6 kanal, 120 menit].
 
-    python models/123450116/run.py --seed 1 [--final]
+    python sprint/sprint1/model/123450116/run.py --seed 1 [--final]
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-AKAR = Path(__file__).resolve().parents[2]
+AKAR = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(AKAR))
 from src.protokol import data  # noqa: E402
 
@@ -97,7 +97,7 @@ def main() -> None:
     t0 = time.time()
     pred_val, pred_test = latih_dan_prediksi(a.seed, a.final)
     durasi = time.time() - t0
-    out = AKAR / "results" / NIM
+    out = AKAR / "sprint" / "sprint1" / "hasil" / NIM
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "pred_val.npy", pred_val)
     perintah = [sys.executable, "-m", "src.common.evaluate", "--nim", NIM, "--model", JALUR, "--seed", str(a.seed),

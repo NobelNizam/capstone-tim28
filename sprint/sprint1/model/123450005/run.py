@@ -14,11 +14,11 @@ Representasi:
     Autoencoder (1024 -> 128), lalu diteruskan ke kepala regresi 4 horizon.
 
 Jalankan dari root repositori:
-    python models/123450005/run.py --seed 1 --simulasi   # uji kerangka pada data simulasi
-    python models/123450005/run.py --seed 1              # latih pada data primer meja
+    python sprint/sprint1/model/123450005/run.py --seed 1 --simulasi   # uji kerangka pada data simulasi
+    python sprint/sprint1/model/123450005/run.py --seed 1              # latih pada data primer meja
 
 Evaluasi data uji (khusus sprint terakhir):
-    python models/123450005/run.py --seed 1 --final
+    python sprint/sprint1/model/123450005/run.py --seed 1 --final
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ from torch.utils.data import DataLoader, TensorDataset
 # KONFIGURASI
 # ============================================================
 
-AKAR = Path(__file__).resolve().parents[2]
+AKAR = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(AKAR))
 
 # Gunakan cache lokal di workspace jika tersedia agar berjalan tanpa akses luar.
@@ -494,7 +494,7 @@ def main() -> None:
         )
         return
 
-    output = AKAR / "results" / NIM
+    output = AKAR / "sprint" / "sprint1" / "hasil" / NIM
     output.mkdir(parents=True, exist_ok=True)
     file_pred_val = output / "pred_val.npy"
     np.save(file_pred_val, pred_val)

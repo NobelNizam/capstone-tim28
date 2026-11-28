@@ -6,4 +6,4 @@
 - **persistensi_musiman**: `suhu(t) + [musiman(jam t+h) − musiman(jam t)]`.
 
 ## Status
-Skrip `models/non-dl/run.py` sudah siap dijalankan melalui `python models/non-dl/run.py --seed 1` atau `python run_all.py --seeds 1` setelah berkas data sesi diunduh ke `data/sesi-*/`.
+Skrip `sprint/sprint1/model/non-dl/run.py` sudah siap dijalankan melalui `python sprint/sprint1/model/non-dl/run.py --seed 1` atau `python run_all.py --seeds 1` setelah berkas data sesi diunduh ke `data/sesi-*/`.

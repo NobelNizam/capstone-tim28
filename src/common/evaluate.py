@@ -1,13 +1,13 @@
 """Penilai hasil model untuk kasus apa pun (milik starter, jangan diubah).
 
     python -m src.common.evaluate --nim 12345678 --model cnn --seed 1 \
-        --pred-val results/12345678/pred_val.npy --durasi 540 --perangkat "cpu laptop"
+        --pred-val sprint/sprint1/hasil/12345678/pred_val.npy --durasi 540 --perangkat "cpu laptop"
     # sprint terakhir, SEKALI, oleh Penjaga Data:
-    python -m src.common.evaluate ... --pred-test results/12345678/pred_test.npy
+    python -m src.common.evaluate ... --pred-test sprint/sprint1/hasil/12345678/pred_test.npy
 
 Label benar diambil dari ``src.protokol.data.muat()`` (protokol tim yang dibekukan) dan jenis
 tugas dari ``src.protokol.data.TUGAS`` (``klasifikasi`` | ``regresi``). Menulis
-``results/<nim>/metrics.json`` berskema baku Workbench: ``metrik`` (angka), ``seed`` (bulat),
+``sprint/sprint1/hasil/<nim>/metrics.json`` berskema baku Workbench: ``metrik`` (angka), ``seed`` (bulat),
 ``data_hash`` (heksadesimal), ``durasi_detik``, ``perangkat``, ditambah ``model`` dan ukuran data.
 """
 from __future__ import annotations
@@ -86,7 +86,7 @@ def main() -> None:
     ap.add_argument("--pred-test", default=None, help="hanya pada sprint terakhir, sekali")
     ap.add_argument("--durasi", type=float, default=None, help="detik pelatihan")
     ap.add_argument("--perangkat", default="cpu laptop")
-    ap.add_argument("--out", default=None, help="bawaan results/<nim>/metrics.json")
+    ap.add_argument("--out", default=None, help="bawaan sprint/sprint1/hasil/<nim>/metrics.json")
     a = ap.parse_args()
 
     metrik, ukuran = nilai(a.pred_val, a.pred_test)
@@ -95,7 +95,7 @@ def main() -> None:
              "perangkat": a.perangkat, "model": a.model, **ukuran}
     if a.durasi is not None:
         hasil["durasi_detik"] = float(a.durasi)
-    out = Path(a.out) if a.out else AKAR / "results" / a.nim / "metrics.json"
+    out = Path(a.out) if a.out else AKAR / "sprint" / "sprint1" / "hasil" / a.nim / "metrics.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(hasil, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(hasil["metrik"]), "→", out.relative_to(AKAR) if out.is_relative_to(AKAR) else out)
