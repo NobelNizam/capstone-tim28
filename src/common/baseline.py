@@ -3,7 +3,7 @@
     python -m src.common.baseline --seed 2026
 
 Klasifikasi: regresi logistik (softmax) NumPy; regresi: ridge. Dilatih pada split latih dari
-protokol tim, dievaluasi pada validasi, ditulis ke ``results/baseline/metrics.json`` lewat
+protokol tim, dievaluasi pada validasi, ditulis ke ``sprint/sprint1/hasil/baseline/metrics.json`` lewat
 ``evaluate`` (jalur yang sama dengan model mahasiswa). Fitur diratakan ke 2 dimensi dan
 distandarkan; untuk data mentah yang besar ini hanya batas bawah, bukan pembanding serius.
 """
@@ -68,7 +68,7 @@ def main() -> None:
     else:
         pred = logistik(Xtr, np.asarray(ytr, dtype=np.int64), Xva, a.seed).astype(np.int64)
     durasi = time.time() - t0
-    out = AKAR / "results" / "baseline"
+    out = AKAR / "sprint" / "sprint1" / "hasil" / "baseline"
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "pred_val.npy", pred)
     subprocess.run([sys.executable, "-m", "src.common.evaluate", "--nim", "baseline", "--model", "baseline",

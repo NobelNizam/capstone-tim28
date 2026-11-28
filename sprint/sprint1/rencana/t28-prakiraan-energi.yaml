@@ -1,0 +1,114 @@
+# Rencana awal dan protokol eksperimen aktual Tim 28.
+# Target awal: prakiraan daya listrik.
+# Target aktual Sprint 1: perubahan suhu ruang meja.
+
+tim: 28
+judul: Prakiraan Perubahan Suhu Ruang Meja 15–60 Menit ke Depan
+pembimbing: Christyan Tamaro Nadeak
+pilar: Mesin dan energi
+
+# Seed rencana awal, bukan seed hasil eksperimen.
+seed_rencana: 3030
+
+# Pengaturan program harian Tim 28
+lampu_jam:
+  - 7
+  - 18
+
+kipas_ambang_suhu: 28.5
+pompa_setiap_menit: 90
+buzzer_jam: 12
+
+# Pengaturan perekaman
+rekam:
+  audio:
+    aktif: true
+    laju_sampel: 16000
+    mode: kontinu
+  kamera:
+    aktif: true
+    interval_detik: 10
+    lebar: 1280
+    tinggi: 720
+  sensor:
+    daya: true
+    lingkungan: true
+    imu: true
+    digital: true
+
+# Rencana awal sebelum penyesuaian target
+rencana_awal:
+  jenis_tugas: Regresi daya listrik
+  masukan:
+    - Daya
+    - Suhu
+    - Jam
+  riwayat_menit: 120
+  horizon_menit:
+    - 15
+    - 30
+    - 60
+
+# Protokol eksperimen aktual Sprint 1
+metode:
+  jenis_tugas: Regresi perubahan suhu ruang
+  masukan:
+    jumlah_kanal: 6
+    nama_kanal:
+      - suhu_rel
+      - cahaya_log_rel
+      - daya_rel
+      - tegangan_rel
+      - jam_sin
+      - jam_cos
+    riwayat_menit: 120
+    bentuk: "[6, 120]"
+
+  target:
+    jenis: Perubahan suhu dari menit t
+    rumus: "suhu(t+h) - suhu(t)"
+    satuan: derajat Celsius
+    horizon_menit:
+      - 15
+      - 30
+      - 45
+      - 60
+    jumlah_keluaran: 4
+
+  sumber_data:
+    manifest: data/MANIFEST.json
+    jumlah_sesi: 7
+    pemisahan: Blok rekaman bersambung berdasarkan urutan waktu
+
+  praproses:
+    agregasi: Rata-rata per menit
+    interpolasi_celah_maksimum_menit: 5
+    normalisasi: Per kanal menggunakan data latih saja
+
+  evaluasi:
+    metrik:
+      - MAE
+      - RMSE
+      - R2
+      - MAE per horizon
+      - Skill dibandingkan persistensi
+    persistensi: Perubahan suhu nol
+    seed_eksperimen_awal:
+      - 1
+    evaluasi_data_uji: Dilakukan pada tahap final oleh Penjaga Data
+
+  jalur:
+    - Transfer Learning + Autoencoder
+    - RNN
+    - CNN 1-D
+    - Transformer
+    - Persistensi
+    - Baseline Ridge
+
+  catatan_metode: >
+    Target eksperimen diubah dari daya listrik menjadi perubahan suhu
+    ruang karena daya kanal kipas tidak memiliki variasi yang memadai.
+    Suhu ruang berubah nyata dan lebih sesuai untuk eksperimen prediksi.
+    Autoencoder digunakan sebagai penyandi fitur pada jalur Transfer
+    Learning + Autoencoder. Hasil Sprint 1 saat ini menggunakan seed 1
+    dan masih berupa evaluasi validasi, belum evaluasi data uji.

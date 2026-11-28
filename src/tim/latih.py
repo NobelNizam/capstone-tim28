@@ -1,6 +1,6 @@
 """Alat bantu pelatihan milik tim (bukan milik starter): seed, loop latih, prediksi, tulis hasil.
 
-Dipakai ``models/*/run.py`` supaya perbandingan antarjalur adil: optimizer, jadwal, pemilihan
+Dipakai ``sprint/sprint1/model/*/run.py`` supaya perbandingan antarjalur adil: optimizer, jadwal, pemilihan
 epoch terbaik pada data validasi, dan cara menulis hasil sama. Arsitektur dan hiperparameter
 tetap milik masing-masing jalur.
 """
@@ -124,7 +124,7 @@ def latensi_ms(model, contoh: np.ndarray, ulang: int = 30) -> float:
 def tulis_hasil(folder: str, jalur: str, seed: int, pred_val: np.ndarray, pred_test: np.ndarray | None,
                 durasi: float, perangkat: str, tambahan: dict | None = None) -> None:
     """Simpan prediksi, panggil penilai starter (metrics.json), dan tulis tambahan.json milik tim."""
-    out = AKAR / "results" / folder
+    out = AKAR / "sprint" / "sprint1" / "hasil" / folder
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "pred_val.npy", np.asarray(pred_val))
     perintah = [sys.executable, "-m", "src.common.evaluate", "--nim", folder, "--model", jalur, "--seed", str(seed),
