@@ -102,21 +102,11 @@ Hasil pengujian: **4 pengujian berhasil (4 passed).**
 4. Data rekaman pagi hari kerja masih perlu ditambah agar variasi perubahan suhu lebih terwakili.
 5. Hasil model masih perlu diperkuat melalui tuning hyperparameter dan beberapa seed.
 
-## 6. Rencana Sprint 2
+## 6. Tautan Video Demo Sprint 1
 
-1. Menambah data rekaman, khususnya pada pagi hari kerja.
-2. Melakukan tuning hyperparameter.
-3. Melakukan minimal dua ablation study pada model TL + AE.
-4. Menjalankan eksperimen dengan tiga seed (1, 2, dan 3).
-5. Melakukan evaluasi final pada data uji sesuai protokol tim.
+**Status:** Sudah di Rekam
 
-## 7. Tautan Video Demo Sprint 1
-
-**Status:** Belum direkam.
-
-**Platform:** Google Drive / YouTube
-
-**Tautan video:** Akan ditambahkan setelah proses perekaman selesai.
+**Platform:** Google Drive= https://drive.google.com/file/d/1p7otOIDys5zEAqp21-1e9VPADjyS-mRF/view?usp=sharing 
 
 **Ketentuan akses:** Video harus dapat dibuka oleh dosen dan anggota tim.
 
@@ -126,7 +116,6 @@ Hasil pengujian: **4 pengujian berhasil (4 passed).**
 - Penjelasan protokol eksperimen.
 - Demonstrasi kode dan hasil model.
 - Perbandingan hasil evaluasi.
-- Kesimpulan dan rencana Sprint 2.
 
 ### F. Bukti Implementasi dan Hasil Eksperimen
 
