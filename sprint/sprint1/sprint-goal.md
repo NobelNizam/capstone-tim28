@@ -19,8 +19,8 @@ Data sesi tim dan program harian berhasil dimasukkan ke repositori sebagai deret
 - [x] Sintaks 24 file Python berhasil diperiksa.
 - [x] Rencana eksperimen berhasil divalidasi sebagai YAML.
 - [x] Naskah demo dan log Sprint 1 koordinator tersedia.
-- [ ] Log Sprint 1 seluruh anggota dilengkapi pada Papan Tim Workbench.
-- [ ] Pull Request cabang `123450005/kerja` diajukan dan digabung ke `main`.
+- [x] Log Sprint 1 seluruh anggota dilengkapi pada Papan Tim Workbench.
+- [x] Pull Request cabang `123450005/kerja` diajukan dan digabung ke `main`.
 
 ## Catatan Evaluasi
 
