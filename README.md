@@ -88,3 +88,17 @@ optimizer dengan alasan tertulis, ≥ 1 regularisasi, tuning hyperparameter deng
 pencarian, ≥ 2 ablation, 3 seed pada konfigurasi akhir.
 
 Lisensi: MIT. Repo ini masuk Galeri Capstone sebagai portofolio setelah semester berakhir.
+
+## Purwarupa B-min: prakiraan Δsuhu (jalur musiman per jam, non-DL)
+
+Ukuran 0,66 KB; latensi 0,0003 ms (tabel di memori), 12,96 ms termasuk baca berkas. Dipilih karena skill positif saat suhu berubah (+0,232), sedangkan RNN skill-nya negatif (-0,083). Rincian dan batasnya ada di `models/123450033/README.md`.
+
+| Jam WIB | Jenis | Horizon | Prediksi ΔT (°C) | Aktual ΔT (°C) | Galat |
+|---|---|---|---|---|---|
+| 7,2 | berubah | +60 | -0,72 | -5,13 | 4,41 |
+| 7,0 | berubah | +60 | -2,34 | -4,14 | 1,80 |
+| 7,4 | berubah | +15 | -0,50 | -1,18 | 0,68 |
+| 2,4 | datar | +60 | +0,04 | +0,08 | 0,05 |
+| 2,2 | datar | +15 | +0,01 | -0,02 | 0,03 |
+
+Skill model terpilih: -0,038 (semua jam), +0,232 (titik berubah).
