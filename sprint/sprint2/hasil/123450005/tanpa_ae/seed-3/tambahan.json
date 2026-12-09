@@ -1,0 +1,160 @@
+{
+  "jalur": "tl",
+  "seed": 3,
+  "hiper": {
+    "backbone": "resnet18_imagenet_beku",
+    "dim_fitur_resnet": 1024,
+    "mode": "tanpa_ae",
+    "dim_laten_ae": null,
+    "epoch_ae": 20,
+    "epoch_regresi": 25,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "dropout": 0.2,
+    "loss_regresi": "L1Loss"
+  },
+  "parameter": 65860,
+  "parameter_total": 11242372,
+  "latensi_ms": 80.2,
+  "epoch_terbaik": 8,
+  "riwayat_ae": [],
+  "riwayat": [
+    {
+      "epoch": 1,
+      "loss_latih": 0.459086,
+      "val_mae": 0.5029
+    },
+    {
+      "epoch": 2,
+      "loss_latih": 0.393047,
+      "val_mae": 0.4887
+    },
+    {
+      "epoch": 3,
+      "loss_latih": 0.382162,
+      "val_mae": 0.4787
+    },
+    {
+      "epoch": 4,
+      "loss_latih": 0.376714,
+      "val_mae": 0.4805
+    },
+    {
+      "epoch": 5,
+      "loss_latih": 0.36884,
+      "val_mae": 0.4953
+    },
+    {
+      "epoch": 6,
+      "loss_latih": 0.352525,
+      "val_mae": 0.4842
+    },
+    {
+      "epoch": 7,
+      "loss_latih": 0.33414,
+      "val_mae": 0.4992
+    },
+    {
+      "epoch": 8,
+      "loss_latih": 0.323936,
+      "val_mae": 0.4765
+    },
+    {
+      "epoch": 9,
+      "loss_latih": 0.301866,
+      "val_mae": 0.4961
+    },
+    {
+      "epoch": 10,
+      "loss_latih": 0.287188,
+      "val_mae": 0.5219
+    },
+    {
+      "epoch": 11,
+      "loss_latih": 0.280091,
+      "val_mae": 0.4864
+    },
+    {
+      "epoch": 12,
+      "loss_latih": 0.286025,
+      "val_mae": 0.5022
+    },
+    {
+      "epoch": 13,
+      "loss_latih": 0.265816,
+      "val_mae": 0.4975
+    },
+    {
+      "epoch": 14,
+      "loss_latih": 0.261289,
+      "val_mae": 0.5002
+    },
+    {
+      "epoch": 15,
+      "loss_latih": 0.252612,
+      "val_mae": 0.4944
+    },
+    {
+      "epoch": 16,
+      "loss_latih": 0.259949,
+      "val_mae": 0.5234
+    },
+    {
+      "epoch": 17,
+      "loss_latih": 0.24394,
+      "val_mae": 0.5044
+    },
+    {
+      "epoch": 18,
+      "loss_latih": 0.252468,
+      "val_mae": 0.5046
+    },
+    {
+      "epoch": 19,
+      "loss_latih": 0.250846,
+      "val_mae": 0.5096
+    },
+    {
+      "epoch": 20,
+      "loss_latih": 0.241378,
+      "val_mae": 0.5069
+    },
+    {
+      "epoch": 21,
+      "loss_latih": 0.255748,
+      "val_mae": 0.5029
+    },
+    {
+      "epoch": 22,
+      "loss_latih": 0.228939,
+      "val_mae": 0.4986
+    },
+    {
+      "epoch": 23,
+      "loss_latih": 0.243901,
+      "val_mae": 0.502
+    },
+    {
+      "epoch": 24,
+      "loss_latih": 0.249074,
+      "val_mae": 0.5055
+    },
+    {
+      "epoch": 25,
+      "loss_latih": 0.249972,
+      "val_mae": 0.5049
+    }
+  ],
+  "val_mae_rata": 0.4765,
+  "val_mae_rinci": {
+    "+15 menit": 0.2436,
+    "+30 menit": 0.4462,
+    "+45 menit": 0.5883,
+    "+60 menit": 0.6279
+  },
+  "val_mae_persistensi": 0.4765,
+  "val_skill": -0.0,
+  "val_mae_berubah": 1.8057,
+  "val_mae_persistensi_berubah": 2.0062,
+  "val_n_berubah": 80
+}
