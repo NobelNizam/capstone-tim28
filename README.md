@@ -1,90 +1,66 @@
-# Capstone Deep Learning — starter tim
+# Prakiraan Suhu Ruang Meja 15–60 Menit — Capstone Deep Learning Tim 28
 
-Template repositori tim untuk **Capstone Deep Learning: Satu Kasus, Lima Keluarga Model**
-(Program Studi Sains Data ITERA, Data Science Workbench). Satu tim = satu repositori yang
-dibuat dari template ini; setiap anggota memiliki satu keluarga model dan satu folder.
+Capstone Deep Learning, Program Studi Sains Data ITERA. Satu kasus dikerjakan empat keluarga model (TL + Autoencoder, RNN, CNN 1-D, Transformer) dan dibandingkan dengan pembanding non-deep-learning (persistensi).
 
-**Kasus dan dataset tiap tim berbeda.** Keduanya ditetapkan tim pengajar (dosen pengampu bersama
-pembimbing) dan tercatat di kartu *Kasus tim* pada Papan Tim Workbench beserta tautan
-datasetnya. Starter ini tidak memuat dataset apa pun; yang dibakukan adalah **cara
-mengevaluasi dan melaporkan**, sehingga lima model tim dibandingkan secara adil dan hasilnya
-dapat direproduksi.
+## Pertanyaan yang dijawab
 
-## Struktur
+Dari 2 jam terakhir data sensor meja (suhu, cahaya, daya kanal kipas, tegangan rel, jam), apakah model deep learning dapat meramalkan perubahan suhu ruang 15, 30, 45, dan 60 menit ke depan lebih baik daripada anggapan "suhu nanti sama dengan sekarang" (persistensi)?
 
-```text
-src/common/        milik starter — jangan diubah: evaluate (penilai), split (split beku), manifest (data_hash), baseline
-src/protokol/      milik tim, DIBEKUKAN setelah Sprint 0 dengan persetujuan pembimbing: data.py (pemuat kasus tim), PROTOKOL.md
-data/              dataset kasus tim (tidak di-commit; lihat data/MANIFEST.json)
-sprint/sprint1/model/<nim>/      milik satu anggota — kode model, run.py
-sprint/sprint1/hasil/<nim>/     berkas hasil anggota: pred_val.npy, pred_test.npy, metrics.json
-sprint/sprint1/laporan/individu/<nim>.md   laporan perorangan (≤ 1200 kata)
-sprint/sprint1/laporan/tim.md     laporan tim (6 bagian)
-AI_LOG.md          catatan pemakaian AI tim
-run_all.py         satu perintah: jalankan semua model dan rakit tabel komparasi
+## Data
+
+Tujuh sesi rekaman (28 berkas: aktuator, daya, lingkungan, rencana) yang terdaftar di `data/MANIFEST.json` beserta SHA-256 tiap berkas. Data tidak ikut repositori. Cara mendapatkan: `<tautan data dari kartu Kasus tim>`; letakkan folder `sesi-*` di `data/`. Pemisahan memakai blok rekaman bersambung menurut waktu: latih 566 titik (3 blok), validasi 376 titik (blok 19-11 00.00), uji 62 titik (sesi tim 19-11 20.21, belum disentuh). `data_hash` tim: `83cb911ea1c23c1b80c3bcca11493efb`.
+
+Target awal adalah daya listrik, tetapi daya kanal kipas datar (0,000 W selama 4 jam di sesi tim), sehingga target dipindah ke perubahan suhu ruang. Alasannya ada di `src/protokol/PROTOKOL.md`.
+
+## Protokol
+
+Masukan `[6, 120]` (6 kanal × 120 menit, relatif terhadap menit t), keluaran 4 nilai (Δsuhu pada +15/+30/+45/+60 menit, °C). Metrik: MAE, RMSE, R², dan skill terhadap persistensi (1 − MAE/MAE persistensi). Hasil dilaporkan sebagai rerata ± simpangan baku tiga seed. Data uji tidak dipakai.
+
+## Hasil (validasi, Sprint 2)
+
+| Jalur | Seed | MAE (°C) | RMSE (°C) | Skill |
+|---|---|---|---|---|
+| Persistensi (non-DL) | 1,2,3 | 0,4765 | 1,2371 | 0,000 |
+| TL + Autoencoder | 1,2,3 | 0,4861 ± 0,0214 | 1,1991 ± 0,0469 | −0,020 |
+| RNN | 1,2,3 | 0,5161 ± 0,0033 | 1,2905 ± 0,0079 | −0,083 |
+| CNN 1-D | 1,2,3 | 0,5172 ± 0,0196 | 1,2297 ± 0,0076 | −0,085 |
+| Transformer | 1 (Sprint 1) | 0,5807 | 1,3272 | −0,219 |
+
+Tidak ada model deep learning yang mengalahkan persistensi. Dugaan penyebab: data latih hanya memuat satu pagi hari kerja saat suhu turun. Galat di bawah 0,5 °C setara resolusi sensor DHT11. Tabel lengkap: `sprint/sprint2/laporan/hasil_komparasi.md`. Hasil Transformer Sprint 2 `<menyusul / diperbarui>`.
+
+## Purwarupa B-min
+
+`<jalur, ukuran KB, latensi ms, contoh inferensi — diisi dari tugas #26>`
+
+## Batas berlaku
+
+Hanya satu ruang, satu pagi berpendingin di data latih, dan tidak ada data uji yang dievaluasi. Kesimpulan tidak berlaku untuk ruang atau musim lain.
+
+## Anggota
+
+| NIM | Nama | Jalur |
+|---|---|---|
+| 123450005 | Efi Defiyati | TL + Autoencoder, koordinator |
+| 123450033 | Tesalonika Hutajulu  | RNN |
+| 123450116 | Muhammad Naufal Al Ghani | CNN 1-D |
+| 123450117 | Nobel Nizam Fathirizki | Transformer |
+
+Laporan tim: `sprint/sprint1/laporan/tim.md`. Catatan pemakaian AI: `AI_LOG.md`.
+
+## Cara menjalankan ulang
+
+```bash
+git clone <url-repo> && cd capstone-tim28
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# letakkan data sesi di data/ (lihat bagian Data)
+
+python -m pytest -q
+python run_all.py --seeds 1 2 3                       # menjalankan jalur Sprint 1
+python sprint/sprint2/laporan/bangun_komparasi.py     # tabel Sprint 2 dari hasil yang tersimpan
 ```
 
-## Sprint 0: membekukan protokol tim
+Catatan: `run_all.py`, `python -m src.protokol.mutu`, dan `python -m src.protokol.analisis` menulis ke `sprint/sprint1/`. Kode dan hasil Sprint 2 ada di `sprint/sprint2/model/<nim>/` dan `sprint/sprint2/hasil/<nim>/`.
 
-Penjaga Data \& Evaluasi mengerjakan ini bersama tim, lalu meminta persetujuan pembimbing
-lewat *pull request* ke `main`:
-
-1. Unduh dataset dari tautan di kartu *Kasus tim* ke `data/` (folder ini tidak di-commit).
-   Isi `data/MANIFEST.json` dengan tautan sumber dan daftar berkas; `src.common.manifest`
-   menghitung `data_hash` dari isi berkas itu, sehingga semua anggota memakai data yang sama.
-2. Isi `src/protokol/data.py`: fungsi `muat()` mengembalikan `X_train, y_train, X_val, y_val,
-   X_test, y_test` memakai split beku dari `src.common.split` (seed 2026). Contoh lengkap
-   untuk Fashion-MNIST ada di `src/protokol/contoh_fashion_mnist.py`.
-3. Tulis `src/protokol/PROTOKOL.md`: jenis tugas (`klasifikasi` atau `regresi`), metrik utama,
-   ukuran split, anggaran komputasi, dan aturan evaluasi data uji (sekali, di sprint terakhir).
-4. Jalankan baseline untuk memastikan jalur evaluasi hidup:
-
-   ```bash
-   pip install -r requirements.txt
-   python -m src.common.baseline --seed 2026
-   ```
-
-   Hasilnya di `sprint/sprint1/hasil/baseline/metrics.json`: batas bawah yang harus dilampaui setiap model.
-
-Setelah *pull request* protokol digabung, `src/protokol/` tidak diubah lagi sampai akhir;
-perubahan hanya lewat *pull request* yang disetujui pembimbing.
-
-## Sprint 1 dan seterusnya: model tiap anggota
-
-1. Salin `sprint/sprint1/model/TEMPLATE/` menjadi `sprint/sprint1/model/<nim>/`, isi `run.py` sesuai `sprint/sprint1/model/README.md`.
-2. Jalankan tiga seed pada konfigurasi akhir:
-
-   ```bash
-   python sprint/sprint1/model/<nim>/run.py --seed 1 && python sprint/sprint1/model/<nim>/run.py --seed 2 && python sprint/sprint1/model/<nim>/run.py --seed 3
-   ```
-
-   Setiap run menulis `sprint/sprint1/hasil/<nim>/metrics.json` lewat `src.common.evaluate`; Local Runner
-   memeriksanya (skema `metrik/seed/data_hash`, isi sama dengan HEAD) saat *Periksa artefak*
-   ditekan di aplikasi DSWorkbench.
-3. Perintah reproduksi tim (dinilai pada sprint terakhir): `python run_all.py`.
-
-## Yang dibakukan untuk semua tim
-
-- Split latih/validasi beku dari data latih dengan seed 2026 (`src/common/split.py`); data uji
-  hanya dievaluasi **sekali** oleh Penjaga Data pada sprint terakhir (`--final`).
-- Metrik: klasifikasi → akurasi dan macro-F1; regresi → RMSE, MAE, R². Metrik utama ditulis di
-  `PROTOKOL.md`. Hasil konfigurasi akhir dilaporkan sebagai rerata ± simpangan baku dari 3 seed.
-- Anggaran komputasi ≤ 20 menit pelatihan per run di CPU laptop (atau sesuai yang disetujui
-  pembimbing untuk kasus tim); catat `--durasi` dan `--perangkat`.
-- `data_hash` dihitung dari berkas di `data/MANIFEST.json` dan split; jangan diisi manual.
-
-## Jalur model
-
-| Jalur | Keluarga | Modul |
-|---|---|---|
-| `cnn` | CNN (1D/2D sesuai data) | 05 |
-| `tl` | Transfer learning / fine-tuning model pralatih | 06 |
-| `rnn` | RNN → LSTM/GRU | 07–08 |
-| `trf` | Transformer encoder | 09 |
-| `ae` | Autoencoder → representasi untuk klasifikasi/regresi/anomali | — |
-
-Pembimbing boleh menyesuaikan pilihan jalur dengan sifat data kasus tim. Syarat semua model:
-optimizer dengan alasan tertulis, ≥ 1 regularisasi, tuning hyperparameter dengan catatan
-pencarian, ≥ 2 ablation, 3 seed pada konfigurasi akhir.
-
-Lisensi: MIT. Repo ini masuk Galeri Capstone sebagai portofolio setelah semester berakhir.
+Lisensi: MIT.
