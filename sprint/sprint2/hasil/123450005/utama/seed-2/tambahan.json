@@ -1,0 +1,241 @@
+{
+  "jalur": "tl",
+  "seed": 2,
+  "hiper": {
+    "backbone": "resnet18_imagenet_beku",
+    "dim_fitur_resnet": 1024,
+    "mode": "utama",
+    "dim_laten_ae": 128,
+    "epoch_ae": 20,
+    "epoch_regresi": 25,
+    "lr": 0.001,
+    "wd": 0.0001,
+    "dropout": 0.2,
+    "loss_regresi": "L1Loss"
+  },
+  "parameter": 600004,
+  "parameter_total": 11776516,
+  "latensi_ms": 78.2,
+  "epoch_terbaik": 3,
+  "riwayat_ae": [
+    {
+      "epoch": 1,
+      "loss_ae": 1.703753
+    },
+    {
+      "epoch": 2,
+      "loss_ae": 0.552608
+    },
+    {
+      "epoch": 3,
+      "loss_ae": 0.29232
+    },
+    {
+      "epoch": 4,
+      "loss_ae": 0.229575
+    },
+    {
+      "epoch": 5,
+      "loss_ae": 0.210557
+    },
+    {
+      "epoch": 6,
+      "loss_ae": 0.196474
+    },
+    {
+      "epoch": 7,
+      "loss_ae": 0.174893
+    },
+    {
+      "epoch": 8,
+      "loss_ae": 0.141972
+    },
+    {
+      "epoch": 9,
+      "loss_ae": 0.110947
+    },
+    {
+      "epoch": 10,
+      "loss_ae": 0.09371
+    },
+    {
+      "epoch": 11,
+      "loss_ae": 0.084817
+    },
+    {
+      "epoch": 12,
+      "loss_ae": 0.079197
+    },
+    {
+      "epoch": 13,
+      "loss_ae": 0.075221
+    },
+    {
+      "epoch": 14,
+      "loss_ae": 0.072468
+    },
+    {
+      "epoch": 15,
+      "loss_ae": 0.069672
+    },
+    {
+      "epoch": 16,
+      "loss_ae": 0.067435
+    },
+    {
+      "epoch": 17,
+      "loss_ae": 0.06473
+    },
+    {
+      "epoch": 18,
+      "loss_ae": 0.061788
+    },
+    {
+      "epoch": 19,
+      "loss_ae": 0.05839
+    },
+    {
+      "epoch": 20,
+      "loss_ae": 0.054972
+    }
+  ],
+  "riwayat": [
+    {
+      "epoch": 1,
+      "loss_latih": 0.521351,
+      "val_mae": 0.5015
+    },
+    {
+      "epoch": 2,
+      "loss_latih": 0.384123,
+      "val_mae": 0.4949
+    },
+    {
+      "epoch": 3,
+      "loss_latih": 0.355446,
+      "val_mae": 0.4614
+    },
+    {
+      "epoch": 4,
+      "loss_latih": 0.313282,
+      "val_mae": 0.4825
+    },
+    {
+      "epoch": 5,
+      "loss_latih": 0.262787,
+      "val_mae": 0.4814
+    },
+    {
+      "epoch": 6,
+      "loss_latih": 0.243301,
+      "val_mae": 0.5112
+    },
+    {
+      "epoch": 7,
+      "loss_latih": 0.250628,
+      "val_mae": 0.5195
+    },
+    {
+      "epoch": 8,
+      "loss_latih": 0.219921,
+      "val_mae": 0.53
+    },
+    {
+      "epoch": 9,
+      "loss_latih": 0.210471,
+      "val_mae": 0.5421
+    },
+    {
+      "epoch": 10,
+      "loss_latih": 0.19993,
+      "val_mae": 0.5676
+    },
+    {
+      "epoch": 11,
+      "loss_latih": 0.193961,
+      "val_mae": 0.5346
+    },
+    {
+      "epoch": 12,
+      "loss_latih": 0.18628,
+      "val_mae": 0.5378
+    },
+    {
+      "epoch": 13,
+      "loss_latih": 0.183479,
+      "val_mae": 0.5629
+    },
+    {
+      "epoch": 14,
+      "loss_latih": 0.179187,
+      "val_mae": 0.5706
+    },
+    {
+      "epoch": 15,
+      "loss_latih": 0.178624,
+      "val_mae": 0.5466
+    },
+    {
+      "epoch": 16,
+      "loss_latih": 0.175052,
+      "val_mae": 0.5434
+    },
+    {
+      "epoch": 17,
+      "loss_latih": 0.165211,
+      "val_mae": 0.5378
+    },
+    {
+      "epoch": 18,
+      "loss_latih": 0.159022,
+      "val_mae": 0.5425
+    },
+    {
+      "epoch": 19,
+      "loss_latih": 0.150397,
+      "val_mae": 0.5387
+    },
+    {
+      "epoch": 20,
+      "loss_latih": 0.147948,
+      "val_mae": 0.5312
+    },
+    {
+      "epoch": 21,
+      "loss_latih": 0.157787,
+      "val_mae": 0.5367
+    },
+    {
+      "epoch": 22,
+      "loss_latih": 0.154223,
+      "val_mae": 0.5385
+    },
+    {
+      "epoch": 23,
+      "loss_latih": 0.153414,
+      "val_mae": 0.5369
+    },
+    {
+      "epoch": 24,
+      "loss_latih": 0.158283,
+      "val_mae": 0.5395
+    },
+    {
+      "epoch": 25,
+      "loss_latih": 0.153493,
+      "val_mae": 0.5402
+    }
+  ],
+  "val_mae_rata": 0.4614,
+  "val_mae_rinci": {
+    "+15 menit": 0.2367,
+    "+30 menit": 0.4064,
+    "+45 menit": 0.5289,
+    "+60 menit": 0.6736
+  },
+  "val_mae_persistensi": 0.4765,
+  "val_skill": 0.0317,
+  "val_mae_berubah": 1.85,
+  "val_mae_persistensi_berubah": 2.0062,
+  "val_n_berubah": 80
+}
