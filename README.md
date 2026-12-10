@@ -54,6 +54,8 @@ git clone <url-repo> && cd capstone-tim28
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
+Catatan: jalur TL memakai GPU bila terdeteksi. Pada GPU yang tidak didukung PyTorch (mis. MX350), jalankan dengan CPU: `CUDA_VISIBLE_DEVICES="" python run_all.py --seeds 1 2 3`.
+
 # letakkan data sesi di data/ (lihat bagian Data)
 
 python -m pytest -q
